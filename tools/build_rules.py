@@ -144,6 +144,7 @@ class AdblockCompiler:
         self.generic = []                  # ##selector
         self.specific = {}                 # domain -> [selector]
         self.exceptions = {}               # domain -> [selector]   (#@#)
+        self.style = {}                    # domain ("" = every site) -> ["selector{declarations}"]
         self.generichide = set()           # domains where generic hiding is off
         self.elemhide = set()              # domains where all hiding is off
         self.popup_hosts = set()           # ||domain^$popup with no other condition
@@ -170,6 +171,20 @@ class AdblockCompiler:
 
     def cosmetic(self, head, sel, exception):
         sel = sel.strip()
+        # uBlock's selector:style(declarations): restyle instead of hide, for
+        # space a page keeps reserved after its ad is gone. Plain CSS, so it
+        # compiles; anything that could fetch or escape the rule does not.
+        m = re.fullmatch(r"(.+?):style\((.+)\)", sel)
+        if m:
+            base, decl = m.group(1).strip(), m.group(2).strip()
+            domains = [d.strip().lower() for d in head.split(",") if d.strip()]
+            if (exception or PROCEDURAL.search(base) or re.search(r"[{}@\\]|url\(|expression\(", decl, re.I)
+                    or any(d.startswith("~") or d.endswith(".*") or d.startswith("/") for d in domains)):
+                self.skipped["style rule"] += 1
+                return
+            for d in domains or [""]:
+                self.style.setdefault(d, []).append(f"{base}{{{decl}}}")
+            return
         if not sel or PROCEDURAL.search(sel):
             self.skipped["procedural selector"] += 1
             return
@@ -330,6 +345,7 @@ class AdblockCompiler:
             "generic": sorted(set(self.generic)),
             "specific": {d: sorted(set(s)) for d, s in sorted(self.specific.items())},
             "exceptions": {d: sorted(set(s)) for d, s in sorted(self.exceptions.items())},
+            "style": {d: sorted(set(v)) for d, v in sorted(self.style.items())},
             "generichide": sorted(self.generichide),
             "elemhide": sorted(self.elemhide),
         }
@@ -402,7 +418,8 @@ def main():
             rules, domains, cosmetic = comp.output()
             n_domains = len(domains)
             size = write_json(OUT / f"{lst['id']}.css.json", cosmetic)
-            entry["hiding"] = len(cosmetic["generic"]) + sum(len(v) for v in cosmetic["specific"].values())
+            entry["hiding"] = (len(cosmetic["generic"]) + sum(len(v) for v in cosmetic["specific"].values())
+                               + sum(len(v) for v in cosmetic["style"].values()))
             print(f"  element hiding: {len(cosmetic['generic'])} generic, {len(cosmetic['specific'])} sites ({size / 1e6:.1f} MB)")
             popups = comp.popup_output()
             entry["popups"] = len(popups["hosts"]) + len(popups["block"]) + len(popups["allow"])

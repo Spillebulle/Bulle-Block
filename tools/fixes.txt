@@ -8,3 +8,67 @@
 ! (advertory-vg-…) and aftenbladet.no (advertory-sa-…); the prefix is the ad
 ! system's own, so the rule is generic. 2026-10-31.
 ##[class^="advertory-"][class*="-wrapper"]
+
+! TrafficJunky's in-page banners (the ad network behind Pornhub and its sister
+! sites). The page draws them itself inside an element with a random tag and
+! random classes, and plays the ad as a blob: video, so there is no request to
+! block and no stable name on the ad. The network's own "ad" label,
+! .t-j-inbanlabel-container, is the one fixed thing: hide the box holding it,
+! and the wrapper around that box when the box is all it contains. EasyList's
+! rule for these is :-abp-properties, which cannot be compiled. Reported on
+! pornhub.com (300 x 250 in the video grid, 950 x 250 under the header, and
+! beside and under the player on video pages). The last two rules climb two
+! more wrappers that hold nothing but the ad: under the player they kept an
+! empty 81 px band. 2026-11-30.
+##:has(> .t-j-inbanlabel-container)
+##:has(> :only-child > .t-j-inbanlabel-container)
+##:has(> :only-child > :only-child > .t-j-inbanlabel-container)
+##:has(> :only-child > :only-child > :only-child > .t-j-inbanlabel-container)
+
+! Announcement bars: a strip whose only element is a link tagged
+! utm_medium=announcement, the site's own label for a promotion. Hide the
+! block holding the link and up to two wrappers that hold nothing else, so
+! the strip closes up. Reported on pornhub.com (#welcome, promoting a sister
+! site one day and the shop the next; Fanboy's Annoyance list hides it by id,
+! for that site only). 2026-11-30.
+##:has(> a:only-child[href*="utm_medium=announcement"])
+##:has(> :only-child > a:only-child[href*="utm_medium=announcement"])
+##:has(> :only-child > :only-child > a:only-child[href*="utm_medium=announcement"])
+
+! "Please try disabling Adblock" notices that send the reader to an ad
+! blocker's own support desk. The link is the giveaway on any site: hide the
+! notice around it and up to two wrappers that hold nothing else. Reported on
+! pornhub.com (#js-abContainterMain under the header). 2026-11-30.
+##:has(> a[href*="//help.getadblock.com/"])
+##:has(> :only-child > a[href*="//help.getadblock.com/"])
+##:has(> :only-child > :only-child > a[href*="//help.getadblock.com/"])
+
+! Aylo's paid-upgrade buttons (Pornhub and its sister sites) carry
+! data-entrycode="UpgrBtn-…", the code that credits the sale to the button
+! (other entry codes sit on ordinary things such as video thumbnails). Hide
+! the button and up to two wrappers that hold nothing else. Reported on
+! pornhub.com as the orange button beside the search box. 2026-11-30.
+##a[data-entrycode^="UpgrBtn"]
+##:has(> a:only-child[data-entrycode^="UpgrBtn"])
+##:has(> :only-child > a:only-child[data-entrycode^="UpgrBtn"])
+
+! Aylo's network bar, the thin strip above the header: tabs for its paid
+! sister sites have their address blanked to "#" and filled in on click, to
+! dodge blockers, which marks them apart from the bar's ordinary links. Also
+! the "sites" drop-down of sister sites. The class names are the bar's own,
+! so no domain. Reported on pornhub.com (Spicevids, Fancentro, sites).
+! 2026-11-30.
+##.networkListContent > li:has(> a.networkTab[href="#"][target="_blank"])
+##.networkListContent > li.sitesDropdown
+
+! Site-specific, last resort: with the "disable Adblock" notice above hidden,
+! Pornhub's header still keeps a 45 px grid row for it (#header.hasAdAlert,
+! grid-template-rows: auto 40px 45px). The class and the row sizes are the
+! site's own, so nothing general can close the gap; uBlock removes the class
+! with a scriptlet, which we cannot run. 2026-11-30.
+pornhub.com,pornhub.org###header.hasAdAlert:style(grid-template-rows: auto 40px !important)
+
+! Site-specific, last resort: "Join the Pornhub Model Program", the site's own
+! recruiting button at the top of the profile menu and the side menu. It is
+! an ordinary internal link with nothing an ad system would share. 2026-11-30.
+pornhub.com,pornhub.org##.modelSignupCta

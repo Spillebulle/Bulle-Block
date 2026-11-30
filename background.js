@@ -123,6 +123,10 @@ async function hidingCss(settings, host) {
     }
     const specific = suffixes.flatMap(s => c.specific[s] ?? []).filter(s => !exceptions.has(s));
     if (specific.length) parts.push(cssFor(specific));
+    // Restyling rules (selector:style(...) in the lists), compiled whole. ""
+    // holds the ones for every site.
+    const style = ['', ...suffixes].flatMap(s => c.style?.[s] ?? []);
+    if (style.length) parts.push(style.join('\n'));
   }
   return parts.join('\n');
 }

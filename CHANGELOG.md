@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.8
+
+- Closes the gap Pornhub's header kept for its "please disable Adblock" notice once the notice itself was hidden.
+- Hides the "Join the Pornhub Model Program" button in the profile and side menus.
+- The upgrade-button rule from 0.1.7 is narrower: it no longer hides a translator badge on video thumbnails.
+- Lists can now restyle an element as well as hide it (uBlock's `:style()` rules), which is what closes spaces a page keeps reserved for an ad. The Nordic filters' rules of this kind now take effect too.
+
+## 0.1.7
+
+- Hides the banner ads Pornhub draws into its own pages: in the video grid, under the header, and beside and under the player.
+- The space those ads held closes up, with no empty band left under the player.
+- Hides the promotion strip under Pornhub's header, the notice asking you to switch off your ad blocker, the orange upgrade button and the sister-site tabs in the top bar.
+- The rule follows the ad network's own label rather than the site, so it covers other sites that use the same network.
+- These ads are played from inside the page, so there was no request for the block lists to stop.
+
 ## 0.1.6
 
 - Stop redirects to now covers everything the block lists block, about 2.6 million domains, as well as the ones you add yourself.

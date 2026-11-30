@@ -117,7 +117,10 @@ rule in `requestDomains` (3.1 M domains ≈ 200 rules; the adblock-format lists
 ≈ 20,000). Subdomains of a listed domain are dropped. Syntax DNR cannot
 express (regex rules, `$redirect`, `$csp`, `$removeparam`,
 scriptlets `##+js(…)`, procedural cosmetics, `example.*` entities) is skipped
-and counted; that count is where rung 1 of the ladder starts. A list with only
+and counted; that count is where rung 1 of the ladder starts. uBlock's
+`selector:style(declarations)` does compile: it restyles instead of hiding
+(`style` in `<id>.css.json`), for space a page keeps reserved after its ad
+is hidden. A list with only
 hiding rules compiles to an empty network ruleset, which is fine.
 
 ## Verifying a change
