@@ -72,3 +72,13 @@ pornhub.com,pornhub.org###header.hasAdAlert:style(grid-template-rows: auto 40px 
 ! recruiting button at the top of the profile menu and the side menu. It is
 ! an ordinary internal link with nothing an ad system would share. 2026-11-30.
 pornhub.com,pornhub.org##.modelSignupCta
+
+! Google AdSense: EasyList hides the ad (ins.adsbygoogle) but not the box the
+! page wraps it in, which keeps its size as an empty space, e.g. a whole cell
+! in a grid of thumbnails. Hide a box whose only elements are AdSense ads and
+! the scripts that load them, and a wrapper holding nothing but such a box.
+! The sites EasyList exempts from hiding the ad (they refuse to work when it
+! is hidden) are exempted here too. Reported on cadnav.com (320 x 280 in the
+! model grid). 2026-12-06.
+~advancedrenamer.com,~androidrepublic.org,~anonymousemail.me,~apkmirror.com,~cdromance.com,~demos.krajee.com,~epicbundle.com,~korail.pe.kr,~nextbigtrade.com,~phcorner.net,~pixiz.com,~skmedix.pl,~spoilertv.com,~willyoupressthebutton.com##:has(> ins.adsbygoogle):not(:has(> :not(ins.adsbygoogle, script, noscript)))
+~advancedrenamer.com,~androidrepublic.org,~anonymousemail.me,~apkmirror.com,~cdromance.com,~demos.krajee.com,~epicbundle.com,~korail.pe.kr,~nextbigtrade.com,~phcorner.net,~pixiz.com,~skmedix.pl,~spoilertv.com,~willyoupressthebutton.com##:has(> :only-child > ins.adsbygoogle):not(:has(> * > :not(ins.adsbygoogle, script, noscript)))

@@ -134,7 +134,10 @@ the extension: judge by error code (`ERR_BLOCKED_BY_CLIENT` = extension,
 Real sites can be checked headlessly: `puppeteer-core` driving the installed
 Chrome or Vivaldi with `enableExtensions: [repoPath]` loads the unpacked
 extension (branded Chrome ignores `--load-extension`). This is how the
-`advertory` fix was confirmed on vg.no and aftenbladet.no. Facebook cannot be
+`advertory` fix was confirmed on vg.no and aftenbladet.no. Wait for the
+service worker first (`browser.waitForTarget(t => t.type() === 'service_worker')`,
+with `pipe: true`): a page loaded before the worker is up gets no element
+hiding at all, which looks exactly like a rule that does not match. Facebook cannot be
 tested this way (it needs a login), so Facebook changes are tested on
 synthetic pages and then by the owner's reports.
 

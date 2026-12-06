@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9
+
+- Closes the empty space Google AdSense ads leave once they are hidden, such as a blank cell in a grid of thumbnails.
+- The rule follows AdSense's own markup rather than the site, so it works on any site that uses AdSense.
+- Sites that refuse to work without their AdSense box are left alone, as the lists already do.
+
 ## 0.1.8
 
 - Closes the gap Pornhub's header kept for its "please disable Adblock" notice once the notice itself was hidden.
