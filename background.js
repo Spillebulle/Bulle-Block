@@ -356,6 +356,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
 // ── Lifecycle ──────────────────────────────────────────────────────────────
 
+// The browser runs content scripts only in pages that load after the
+// extension does, so tabs already open when it is installed, updated or
+// reloaded (and any a restored session loaded first) would go unhidden until
+// reloaded. Run cosmetic.js in every frame of them now; its own guard stops
+// a second run where it is already going.
+async function coverOpenTabs() {
+  const tabs = await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] }).catch(() => []);
+  await Promise.all(tabs.map(tab => chrome.scripting.executeScript({
+    target: { tabId: tab.id, allFrames: true },
+    files: ['content/cosmetic.js']
+  }).catch(() => {}))); // a page the browser keeps scripts out of, such as the web store
+}
+
 chrome.runtime.onInstalled.addListener(async () => {
   const stored = await chrome.storage.sync.get(null);
   const seed = {};
@@ -364,9 +377,13 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
   if (Object.keys(seed).length) await chrome.storage.sync.set(seed);
   await applyAll();
+  await coverOpenTabs();
 });
 
-chrome.runtime.onStartup.addListener(applyAll);
+chrome.runtime.onStartup.addListener(async () => {
+  await applyAll();
+  await coverOpenTabs();
+});
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'sync') return;

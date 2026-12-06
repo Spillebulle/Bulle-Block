@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- Tabs that were already open when Bulle Block was installed, updated or reloaded now have their ad spaces hidden straight away, without reloading the page.
+- The same goes for tabs the browser restores at startup before Bulle Block is ready.
+
 ## 0.1.9
 
 - Closes the empty space Google AdSense ads leave once they are hidden, such as a blank cell in a grid of thumbnails.
