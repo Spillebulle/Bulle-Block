@@ -1,53 +1,78 @@
 <p align="center">
-  <img alt="Bulle Block" src="icons/icon128.png" width="96">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-paper.png">
+    <img src="docs/images/banner.png" alt="Bulle Block" width="800">
+  </picture>
 </p>
 
-<p align="center">
-  A browser extension that <b>blocks ads, trackers and malware</b> on every site, with your own block lists.
-  <br>
-  Manifest V3 · Vivaldi, Chrome, Edge, Brave and Firefox · Nothing leaves your browser
-</p>
+<p align="center">A browser extension that <b>blocks ads, trackers and malware</b> on every site, with your own block lists.</p>
 
-> Bulle Block is new and not in any store yet. See [What is not there yet](#what-is-not-there-yet).
+<p align="center"><img src="docs/images/popup.png" alt="The Bulle Block popup in the dark theme: the master switch, Block on this site, Hide ad spaces, Facebook sponsored posts, Close ad pop-ups, Stop redirects to, Report a problem, and the nine block lists with their rule and domain counts" width="320"></p>
+
+## Download
+
+**Bulle Block 0.1.10** · [All files and checksums](https://github.com/Spillebulle/Bulle-Block/releases/latest)
+
+| Browser | Package |
+|---|---|
+| Vivaldi, Chrome, Edge, Brave | [`.zip`](https://github.com/Spillebulle/Bulle-Block/releases/download/v0.1.10/bulle-block-0.1.10-chrome.zip) |
+| Firefox 140 or later | [`.zip`](https://github.com/Spillebulle/Bulle-Block/releases/download/v0.1.10/bulle-block-0.1.10-firefox.zip) |
 
 ## Install
 
-The block lists are compiled, not committed, so build them once first (Python 3, no packages needed):
+1. Unzip the Chromium `.zip`, then open `chrome://extensions` (or `vivaldi://extensions`).
+2. Turn on **Developer mode**.
+3. Choose **Load unpacked** and pick the unzipped folder.
 
-```sh
-python tools/build_rules.py
-```
+In Firefox, open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on** and pick the Firefox
+`.zip`; it stays until Firefox restarts. To build it yourself, see [`docs/building.md`](docs/building.md).
 
-| Browser | How |
-| :--- | :--- |
-| Vivaldi, Chrome, Edge, Brave | Open `vivaldi://extensions` (or `chrome://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick the folder. |
-| Firefox 140 or later | Run `python tools/package.py --no-zip`, open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on** and pick `dist/firefox/manifest.json`. Firefox removes it when it restarts. |
+## Ads and trackers
 
-The first install takes a few seconds while the browser indexes three million domains. In Firefox, if the popup says Bulle Block has no site access, choose **Allow on all sites**.
+Network rules from EasyList and EasyPrivacy, Dandelion Sprout's Nordic filters on Norwegian and Danish sites, and
+Bulle Block's own fixes for ads the lists miss, written from reports.
 
-## What it blocks
+## The lists a Pi-hole uses
 
-- **Ads and trackers** from EasyList and EasyPrivacy, and on Nordic sites from Dandelion Sprout's Nordic filters.
-- **Ads the lists miss**, from Bulle Block's own fixes list, written from reports.
-- **Ad, tracking and malware domains** from the same lists a Pi-hole uses: StevenBlack, OISD big and HaGeZi Ultimate.
-- **Dangerous and gambling sites** from HaGeZi Threat Intelligence and Gambling. These two also stop you visiting the sites, not only loading from them.
-- **The spaces ads leave behind**: empty boxes, banners and placeholders are hidden, at a priority pages cannot override.
-- **Facebook sponsored posts.** Paid posts are taken out of the feed before Facebook draws them. Suggested posts and Reels are left alone.
+Ad, tracking and malware domains from StevenBlack, OISD big and HaGeZi Ultimate. HaGeZi Threat Intelligence and
+Gambling also stop you visiting dangerous and gambling sites, not only loading from them.
 
-Every list can be switched off in the popup. If a site breaks, turn off **Block on this site** for it.
+## Your own block lists
 
-## Reporting a problem
+Every list can be switched off in the popup, and any hosts file, DNS list or EasyList-style list can be added to
+`tools/lists.json`; [`docs/building.md`](docs/building.md) says how. Each release ships that day's lists.
 
-Choose **Ad got through** in the toolbar popup and click the ad: the page never sees that click. Bulle Block copies a report of the element and the addresses it loads from. **Site broken** copies a report of what was blocked on the page. Paste either into the [new issue](https://github.com/Spillebulle/Bulle-Block/issues/new) that opens. Query strings are removed from page addresses.
+## The spaces ads leave behind
 
-## What is not there yet
+Empty boxes, banners and placeholders are hidden at a priority pages cannot override, and the gap an ad held closes up.
 
-- **Not in the stores.** Install it unpacked for now.
-- **Lists update with releases.** Each release ships that day's lists; the extension does not download lists itself, because Manifest V3 only lets an extension add a few thousand rules at run time.
-- **YouTube ads are not handled.** They come from YouTube itself, like Facebook's, and need their own module.
-- **Firefox is untested in a real browser.** It passes Mozilla's linter.
-- **The Facebook filter will need upkeep.** Facebook changes its feed format every few months.
+## Facebook sponsored posts
+
+Paid posts are taken out of the feed and the right column. Suggested posts and Reels are left alone.
+
+## Pop-ups and redirects
+
+New tabs opened by ads are closed straight away. A page cannot send you to a site on your **Stop redirects to** list,
+or to any site the block lists block; links you click still work.
+
+## Report a problem
+
+Choose **Ad got through** and click the ad, or **Site broken**, in the popup. Bulle Block copies a report, without
+query strings, to paste into the [new issue](https://github.com/Spillebulle/Bulle-Block/issues/new) that opens. If a
+site breaks, turn off **Block on this site** for it.
+
+## Credits
+
+| What | By | Licence |
+|---|---|---|
+| [Archivo](https://github.com/Omnibus-Type/Archivo), the typeface | Omnibus-Type | SIL Open Font License 1.1 |
+| [Lucide](https://lucide.dev), the icon geometry | Lucide Contributors | ISC |
+| [EasyList and EasyPrivacy](https://easylist.to/) | The EasyList authors | [GPL-3.0 or CC BY-SA 3.0](https://easylist.to/pages/licence.html) |
+| [Nordic filters](https://github.com/DandelionSprout/adfilt) | Dandelion Sprout | [Dandelicence](https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md) |
+| [StevenBlack hosts](https://github.com/StevenBlack/hosts) | Steven Black | MIT |
+| [OISD big](https://oisd.nl) | sjhgvr | [GPL-3.0](https://github.com/sjhgvr/oisd/blob/main/LICENSE) |
+| [HaGeZi Ultimate, Threat Intelligence and Gambling](https://github.com/hagezi/dns-blocklists) | HaGeZi | GPL-3.0 |
 
 ## Licence
 
-GPL-3.0, see [LICENSE](LICENSE). Includes Archivo (SIL Open Font License, `fonts/OFL.txt`), icon geometry from Lucide (ISC), and compiled rules from EasyList and EasyPrivacy (GPL-3.0 / CC BY-SA 3.0), Dandelion Sprout's Nordic filters (Dandelicence), StevenBlack hosts (MIT), HaGeZi (GPL-3.0) and OISD (terms at oisd.nl).
+GNU General Public License v3.0. See [LICENSE](LICENSE).
