@@ -122,6 +122,7 @@
       ...chain,
       'Loads from:',
       ...(resources.size ? [...resources].slice(0, 25) : ['  nothing visible (a script may have drawn it)']),
+      ...youtubeDiagnosis(),
       ...facebookDiagnosis(el),
       '',
       'HTML (first 800 characters):',
@@ -129,6 +130,26 @@
       html,
       '```'
     ].join('\n');
+  }
+
+  // On YouTube, ask content/youtube.js (page world) what it took out. Counts
+  // only: which video was playing stays out of a public report.
+  function youtubeDiagnosis() {
+    if (!/(^|\.)(youtube|youtube-nocookie|youtubekids)\.com$/.test(location.hostname)) return [];
+    document.documentElement.removeAttribute('data-bulleblock-yt-diag');
+    document.dispatchEvent(new CustomEvent('bulleblock-yt-diagnose'));
+    let stats;
+    try {
+      stats = JSON.parse(document.documentElement.getAttribute('data-bulleblock-yt-diag'));
+    } catch {
+      stats = null;
+    }
+    if (!stats) return ['', 'YouTube filter: not running. It is switched off, or the tab was opened before Bulle Block was updated and needs a reload.'];
+    return [
+      '',
+      `YouTube filter: ads taken out of ${stats.page} page, ${stats.parse} parsed, ${stats.fetch} fetch and ${stats.xhr} XHR video responses; ${stats.shorts} Shorts ads removed; video asked for again ${stats.retries} times; ${stats.skipped} ads skipped after they started.`,
+      `Ad playing now: ${document.querySelector('.html5-video-player.ad-showing') ? 'yes' : 'no'}.`
+    ];
   }
 
   // On Facebook, ask content/facebook.js (page world) what the feed filter

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Bulle Block - Ad Blocker",
-  "version": "0.1.10",
-  "description": "Blocks ads, trackers and malware on every site, and Facebook's sponsored posts. Uses your own block lists.",
+  "version": "0.1.11",
+  "description": "Blocks ads, trackers and malware on every site, YouTube's video ads and Facebook's sponsored posts. Uses your own block lists.",
   "permissions": [
     "declarativeNetRequest",
     "activeTab",

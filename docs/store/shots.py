@@ -81,7 +81,7 @@ async def shoot():
             const v = chrome.runtime.getManifest().version;
             const header = ['### Ad got through', '', `Bulle Block ${v} on Chrome`,
               'Lists on: EasyList, EasyPrivacy, Nordic filters, Bulle Block fixes, StevenBlack hosts, OISD big, HaGeZi Ultimate, HaGeZi Threat Intelligence, HaGeZi Gambling',
-              'Hide ad spaces: on. Facebook sponsored posts: on. Close ad pop-ups: on.',
+              'Hide ad spaces: on. YouTube video ads: on. Facebook sponsored posts: on. Close ad pop-ups: on.',
               'Blocking on this site: on.', 'Domains with redirects stopped: 0.'].join('\\n');
             await chrome.scripting.executeScript({ target: { tabId: tab.id },
               func: c => { window.__bulleblock_pickContext = c; },

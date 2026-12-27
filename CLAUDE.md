@@ -49,15 +49,14 @@ Two further cautions:
   attributes, ARIA roles and request patterns. The Facebook feed hider's
   English `aria-label^="Open ad link"` is a known, documented compromise, not
   a pattern to copy.
-- **No new per-site modules.** `content/facebook.js` exists because the owner
-  explicitly asked for Facebook's sponsored posts (and a module for YouTube
-  would need the same explicit request). Do not create modules for other
-  sites; climb the ladder instead.
+- **No new per-site modules.** `content/facebook.js` and `content/youtube.js` exist because
+  the owner explicitly asked for each. Do not create modules for other sites;
+  climb the ladder instead.
 
 ## What this is
 
 **Bulle Block**: a Manifest V3 ad blocker for Chromium browsers (the owner uses
-Vivaldi) and Firefox, built from one folder. Three layers:
+Vivaldi) and Firefox, built from one folder. Four layers:
 
 1. **Network blocking** with `declarativeNetRequest` static rulesets compiled
    from EasyList, EasyPrivacy, Dandelion Sprout's Nordic filters, our own
@@ -67,6 +66,7 @@ Vivaldi) and Firefox, built from one folder. Three layers:
    background at user origin.
 3. **Facebook sponsored posts** (`content/facebook.js`). Paid posts only;
    "Suggested for you" and Reels stay, by the owner's choice.
+4. **YouTube video ads** (`content/youtube.js`), asked for 2026-12-27.
 
 Layout and release flow follow `../Pictureframe` (same author); UI follows
 `../Design-Principles/STYLE-GUIDE.md` (the `§` numbers in CSS comments point
@@ -168,11 +168,12 @@ tools/build_rules.py  → rules/<id>[-n].json (DNR), rules/<id>.css.json (hiding
 background.js         rulesets on/off, pause rules, insertCSS for hiding, badge count
 content/cosmetic.js   every frame, document_start: sends FRAME_START {host}; relays the Facebook switch
 content/facebook.js   MAIN world on facebook.com (see below)
+content/youtube.js    MAIN world on YouTube and its embeds; registered by background.js (see below)
 content/picker.js     injected on demand by the popup's "Ad got through": element picker + report panel
 popup/                the only UI; settings apply live (§9)
 ```
 
-**Settings** live in `chrome.storage.sync`: `enabled`, `cosmetic`, `facebook`,
+**Settings** live in `chrome.storage.sync`: `enabled`, `cosmetic`, `facebook`, `youtube`,
 `lists {id: bool}` (absent = the list's default from `index.json`), `paused
 [host]`, `noRedirect [domain]`. `DEFAULT_SETTINGS` is duplicated in `background.js` and
 `popup/popup.js`; change both. `background.js` reapplies rulesets and pause
@@ -232,6 +233,28 @@ proved a moving target:
 
 The MAIN world cannot read `chrome.storage`, so `cosmetic.js` sets
 `data-bulleblock-facebook="off"` on `<html>` when the switch is off.
+
+**YouTube** (`content/youtube.js`). It is not in the manifest:
+`applyYoutube()` in `background.js` registers it while the switch is on and
+leaves paused YouTube hosts out, because the page's first script already
+holds the first video's ads and a switch passed by message arrives too late.
+
+- *Data*: `adPlacements`, `playerAds` and `adSlots` are deleted from player
+  responses, through a setter on `ytInitialPlayerResponse` and hooks on
+  `JSON.parse`, `Response.json()` and XHR's `json` type.
+- *The wait*: after an answer with `adSlots`, the server keeps the video back
+  for about as long as the ad (19 s to start, six loads of six). Calling
+  `loadVideoById` again until an answer has none brought it to 3 to 9 s.
+  Did not work: uBlock's 17,000 ms timer rule (that timer is gone), hiding
+  `ytInitialPlayerResponse` (player error), and sending `clientScreen:
+  CHANNEL` (video unplayable).
+- *Backstop*: an ad that plays anyway is skipped or jumped to its end.
+
+Testing it headlessly: a fresh profile gets a cookie dialog that pauses the
+video until "Reject all" is pressed, and real pre-rolls do play, so a run
+without the extension is a true control. **YouTube refuses automated browsers
+video past about the first minute (403), with or without the extension**, so
+longer playback, mid-rolls and signed-in use are for the owner to test.
 
 **Reporting** mirrors Pictureframe's misfire reporter: plain text copied to
 the clipboard, then `ISSUES_URL/new` opens with a title and a label (`ad got

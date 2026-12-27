@@ -7,16 +7,16 @@
 
 <p align="center">A browser extension that <b>blocks ads, trackers and malware</b> on every site, with your own block lists.</p>
 
-<p align="center"><img src="docs/images/popup.png" alt="The Bulle Block popup in the dark theme: the master switch, Block on this site, Hide ad spaces, Facebook sponsored posts, Close ad pop-ups, Stop redirects to, Report a problem, and the nine block lists with their rule and domain counts" width="320"></p>
+<p align="center"><img src="docs/images/popup.png" alt="The Bulle Block popup in the dark theme: the master switch, Block on this site, Hide ad spaces, YouTube video ads, Facebook sponsored posts, Close ad pop-ups, Stop redirects to, Report a problem, and the nine block lists with their rule and domain counts" width="320"></p>
 
 ## Download
 
-**Bulle Block 0.1.10** · [All files and checksums](https://github.com/Spillebulle/Bulle-Block/releases/latest)
+**Bulle Block 0.1.11** · [All files and checksums](https://github.com/Spillebulle/Bulle-Block/releases/latest)
 
 | Browser | Package |
 |---|---|
-| Vivaldi, Chrome, Edge, Brave | [`.zip`](https://github.com/Spillebulle/Bulle-Block/releases/download/v0.1.10/bulle-block-0.1.10-chrome.zip) |
-| Firefox 140 or later | [`.zip`](https://github.com/Spillebulle/Bulle-Block/releases/download/v0.1.10/bulle-block-0.1.10-firefox.zip) |
+| Vivaldi, Chrome, Edge, Brave | [`.zip`](https://github.com/Spillebulle/Bulle-Block/releases/download/v0.1.11/bulle-block-0.1.11-chrome.zip) |
+| Firefox 140 or later | [`.zip`](https://github.com/Spillebulle/Bulle-Block/releases/download/v0.1.11/bulle-block-0.1.11-firefox.zip) |
 
 ## Install
 
@@ -45,6 +45,11 @@ Every list can be switched off in the popup, and any hosts file, DNS list or Eas
 ## The spaces ads leave behind
 
 Empty boxes, banners and placeholders are hidden at a priority pages cannot override, and the gap an ad held closes up.
+
+## YouTube video ads
+
+The ads before and during videos are taken out, also in players embedded in other sites. YouTube changes often to get
+around ad blockers, so expect the odd one through; please report it.
 
 ## Facebook sponsored posts
 

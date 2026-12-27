@@ -6,6 +6,7 @@ const DEFAULT_SETTINGS = {
   enabled: true,
   cosmetic: true,
   facebook: true,
+  youtube: true,
   popups: true,
   lists: {},
   paused: [],
@@ -104,7 +105,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     '',
     `Bulle Block ${chrome.runtime.getManifest().version} on ${brand}`,
     `Lists on: ${index.filter(e => settings.lists[e.id] ?? e.enabled).map(e => e.name).join(', ') || 'none'}`,
-    `Hide ad spaces: ${settings.cosmetic ? 'on' : 'off'}. Facebook sponsored posts: ${settings.facebook ? 'on' : 'off'}. Close ad pop-ups: ${settings.popups ? 'on' : 'off'}.`,
+    `Hide ad spaces: ${settings.cosmetic ? 'on' : 'off'}. YouTube video ads: ${settings.youtube ? 'on' : 'off'}. Facebook sponsored posts: ${settings.facebook ? 'on' : 'off'}. Close ad pop-ups: ${settings.popups ? 'on' : 'off'}.`,
     `Blocking on this site: ${siteOn.checked ? 'on' : 'paused'}.`,
     `Domains with redirects stopped: ${settings.noRedirect.length}.` // a count: the list itself is private
   ].join('\n');
@@ -168,7 +169,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // ── Feature switches ───────────────────────────────────────────────────
-  for (const key of ['cosmetic', 'facebook']) {
+  for (const key of ['cosmetic', 'youtube', 'facebook']) {
     const box = $(key);
     box.checked = settings[key];
     box.addEventListener('change', () => {

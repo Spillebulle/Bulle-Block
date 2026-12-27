@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.11
+
+- Blocks the ads before and during YouTube videos, including YouTube players embedded in other sites, and the ads between Shorts.
+- When an ad is taken out, YouTube makes the video wait as long as the ad would have. Bulle Block asks for the video again, so it usually starts within a few seconds instead of about twenty.
+- If an ad starts anyway, it is skipped.
+- A new switch in the popup, YouTube video ads, turns this off. Pausing YouTube does too.
+- "Ad got through" reports on YouTube now say what the filter did, without naming the video.
+
 ## 0.1.10
 
 - Tabs that were already open when Bulle Block was installed, updated or reloaded now have their ad spaces hidden straight away, without reloading the page.

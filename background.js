@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = {
   enabled: true,        // the master switch in the popup
   cosmetic: true,       // hide the empty boxes and walls ads leave behind
   facebook: true,       // drop sponsored posts from the Facebook feed
+  youtube: true,        // take the ads out of YouTube videos
   popups: true,         // close new tabs that ads open
   lists: {},            // ruleset id -> bool; missing means the list's default
   paused: [],           // hostnames (no leading www.) where nothing is blocked
@@ -74,8 +75,41 @@ async function applyPauses(settings) {
   });
 }
 
+// content/youtube.js has to act before the page's first script, sooner than a
+// switch could be passed to it, so it is registered only while it should run.
+// One change at a time, each reading the settings afresh: two at once could
+// both find nothing registered, or leave the older setting in force.
+const YOUTUBE_SITES = ['youtube.com', 'youtube-nocookie.com', 'youtubekids.com'];
+let youtubeTurn = Promise.resolve();
+function applyYoutube() {
+  youtubeTurn = youtubeTurn.then(async () => {
+    const settings = await getSettings();
+    const want = settings.enabled && settings.youtube;
+    const excludeMatches = settings.paused
+      .filter(p => YOUTUBE_SITES.some(s => p === s || p.endsWith('.' + s)))
+      .map(p => `*://*.${p}/*`)
+      .sort();
+    const [have] = await chrome.scripting.getRegisteredContentScripts({ ids: ['youtube'] });
+    // Left alone when nothing changed, so a tab loading meanwhile is covered.
+    if (want && have && String([...(have.excludeMatches ?? [])].sort()) === String(excludeMatches)) return;
+    if (have) await chrome.scripting.unregisterContentScripts({ ids: ['youtube'] });
+    if (!want) return;
+    await chrome.scripting.registerContentScripts([{
+      id: 'youtube',
+      matches: YOUTUBE_SITES.map(s => `*://*.${s}/*`),
+      ...(excludeMatches.length && { excludeMatches }),
+      js: ['content/youtube.js'],
+      runAt: 'document_start',
+      allFrames: true, // players embedded in other sites
+      world: 'MAIN'
+    }]);
+  }).catch(err => console.warn('[Bulle Block] Could not switch the YouTube filter.', err));
+  return youtubeTurn;
+}
+
 async function applyAll() {
   const settings = await getSettings();
+  await applyYoutube();
   await applyRulesets(settings);
   await applyPauses(settings);
 }
@@ -388,6 +422,7 @@ chrome.runtime.onStartup.addListener(async () => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'sync') return;
   if (changes.enabled || changes.lists || changes.paused) applyAll();
+  else if (changes.youtube) applyYoutube();
 });
 
 // Per-tab count of blocked requests on the toolbar icon.

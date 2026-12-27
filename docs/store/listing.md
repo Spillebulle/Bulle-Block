@@ -21,6 +21,7 @@ Every list can be switched off in the popup. Each release ships that day's lists
 
 What else it does:
 • Hides empty boxes, banners and placeholders at a priority pages cannot override, so the gap an ad held closes up
+• Removes the ads before and during YouTube videos
 • Removes Facebook's sponsored posts from the feed and the right column. Suggested posts and Reels are left alone
 • Closes new tabs that ads open
 • Stops a page sending you to a site you have listed, or to any site the block lists block. Links you click still work
@@ -71,9 +72,9 @@ Blocks ads, trackers and malware on web pages, and hides the spaces ads leave be
 | `declarativeNetRequest` | Blocks requests to ad, tracker and malware addresses with the rule lists built into the extension, and lets the user pause blocking on a site. |
 | `activeTab` | The popup shows the current site's name and how many requests were blocked on it, and starts the "Ad got through" picker on that tab when the user asks. |
 | `storage` | Saves the user's settings (which lists are on, paused sites, domains whose redirects are stopped) and syncs them between their browsers. |
-| `scripting` | Inserts the element-hiding style sheet into each page so empty ad spaces are hidden, runs the extension's own content script in tabs already open when it is installed, and injects the report picker when the user chooses "Ad got through". |
+| `scripting` | Inserts the element-hiding style sheet into each page so empty ad spaces are hidden, runs the extension's own content script in tabs already open when it is installed, registers its YouTube script only while that switch is on, and injects the report picker when the user chooses "Ad got through". |
 | `webNavigation` | Notices a new tab that a page opened and where it lands, so an ad pop-up can be closed. |
-| Host permission `<all_urls>` | Ads appear on every site, so ad spaces must be hidden in every page and frame, and Facebook's sponsored posts removed on facebook.com. Nothing about the pages is sent anywhere. |
+| Host permission `<all_urls>` | Ads appear on every site, so ad spaces must be hidden in every page and frame, the ads taken out of YouTube videos, including players embedded in other sites, and Facebook's sponsored posts removed on facebook.com. Nothing about the pages is sent anywhere. |
 
 **Remote code**: No, I am not using remote code. All JavaScript and every
 block list is in the package.

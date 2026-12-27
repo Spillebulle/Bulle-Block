@@ -6,7 +6,7 @@
     "firefox": ["privacy-security"]
   },
   "summary": {
-    "en-US": "Blocks ads, trackers and malware on every site, hides the spaces they leave, and removes Facebook's sponsored posts."
+    "en-US": "Blocks ads, trackers and malware on every site, hides the spaces they leave, and removes YouTube's video ads and Facebook's sponsored posts."
   },
   "homepage": {
     "en-US": "https://github.com/Spillebulle/Bulle-Block"
